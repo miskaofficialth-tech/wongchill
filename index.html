@@ -43,6 +43,7 @@ main{max-width:560px;margin:auto;padding:16px 16px 28px}section{display:grid;gap
 <section id="host" hidden>
 <div class="row cnt"><h2>เล่นกี่คน</h2><div><button id="less" aria-label="ลดคน">−</button><span id="n"></span><button id="more" aria-label="เพิ่มคน">+</button></div></div>
 <h2>เลือกเกม แตะเพื่อเอาเข้าหรือออก</h2><div class="row"><button class="chip" id="gall">เลือกทั้งหมด</button><button class="chip" id="gnone">ล้างหมด</button></div><div id="games"></div><p id="gn"></p>
+<h2>ความยากควิซ</h2><div class="row" id="lev"></div>
 <h2>ยาวแค่ไหน</h2><div class="row" id="len"></div>
 <button class="big" id="go">ต่อไป</button><button class="link" data-home id="hback">กลับ</button>
 </section>
@@ -80,7 +81,7 @@ main{max-width:560px;margin:auto;padding:16px 16px 28px}section{display:grid;gap
 #stage.quiz{background:none;box-shadow:none;padding:0;color:#fff;justify-content:flex-start}#stage.hit{background:var(--yel)}
 .q{background:#fff;color:var(--ink);border-radius:20px;width:100%;min-height:130px;display:grid;place-items:center;padding:16px;font-size:25px;line-height:1.35;font-weight:500;box-shadow:0 5px 0 var(--deep)}
 .run{display:flex;justify-content:space-between;width:100%;font-weight:600;font-size:19px}#stage .q{min-height:172px}
-.em{font-size:30px;font-weight:600;line-height:1.35}
+.em{font-size:28px;font-weight:600;line-height:1.35}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.opts button{min-height:122px;border-radius:18px;color:var(--ink);font-size:20px;font-weight:600;line-height:1.25;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 var(--deep);overflow-wrap:anywhere}
 .opts svg{width:36px;height:36px}.opts button:nth-child(1){background:var(--yel)}.opts button:nth-child(2){background:var(--ice)}.opts button:nth-child(3){background:var(--lime)}.opts button:nth-child(4){background:#ffc2b0}
 .opts button[aria-pressed=true]{outline:6px solid #fff}.opts .dim{opacity:.35}.opts.wait button{opacity:.45}
@@ -2421,7 +2422,25 @@ const CAT={'ผลไม้':['มะม่วง','ทุเรียน','เ�
 const ISAN=[['แซ่บ','อร่อย'],['ม่วน','สนุก'],['ฮัก','รัก'],['เว้า','พูด'],['เกิบ','รองเท้า'],['จอก','แก้วน้ำ'],['บักหุ่ง','มะละกอ'],['บักสีดา','ฝรั่ง'],['บักม่วง','มะม่วง'],['กะปอม','กิ้งก่า'],['งัว','วัว'],['แล่น','วิ่ง'],['ย่าง','เดิน'],['เบิ่ง','ดู'],['เฮือน','บ้าน'],['อีหลี','จริงๆ'],['มื้ออื่น','พรุ่งนี้'],['มื้อนี้','วันนี้'],['ไผ','ใคร'],['หยัง','อะไร'],['จั๊ก','เท่าไหร่'],['ไส','ไหน'],['คึดฮอด','คิดถึง'],['สิ','จะ'],['ย่าน','กลัว'],['ผู้บ่าว','หนุ่ม'],['ผู้สาว','สาว'],['เมือ','กลับ'],['ฟ้าว','รีบ'],['เหมิด','หมด']];
 const EMO=['🍺','🍗','🌶️','🐊','🎤','🎲','🐃','🦐','🍉','🛵','🎸','🐸'],COL=[['แดง','#c4211b'],['น้ำเงิน','#1b4fc4'],['เขียว','#1f7a2a'],['ชมพู','#d6337f'],['ม่วง','#7429b8'],['ดำ','#111']];
 const TYPES=['odd','is','isan','naasi','stroop','count','buy','change','big','seq','clock'];
+// ระดับยาก: [คำถาม, กลุ่มที่ใช่, กลุ่มที่ไม่ใช่]
+const PAIR=[['จังหวัดไหนอยู่ภาคอีสาน',['ขอนแก่น','อุดรธานี','ร้อยเอ็ด','ยโสธร','สกลนคร','หนองคาย','ชัยภูมิ','บึงกาฬ'],['แพร่','น่าน','ลำปาง','พะเยา','ตรัง','สตูล','ชุมพร','พัทลุง']],['จังหวัดไหนอยู่ภาคใต้',['ตรัง','สตูล','ชุมพร','พัทลุง','ระนอง','กระบี่'],['ตราด','ระยอง','แพร่','น่าน','ลำพูน','ยโสธร','เลย']],['ตัวไหนออกลูกเป็นไข่',['เป็ด','เต่า','กบ','จระเข้','นกกระจอกเทศ','เพนกวิน','ตุ่นปากเป็ด'],['ค้างคาว','โลมา','วาฬ','ช้าง','จิงโจ้','แมวน้ำ','กระต่าย']],['ตัวไหนเลี้ยงลูกด้วยนม',['ค้างคาว','โลมา','วาฬ','แมวน้ำ','จิงโจ้','หนู'],['เพนกวิน','จระเข้','ฉลาม','เต่า','กบ','ม้าน้ำ','ตุ๊กแก']],['ข้อไหนเป็นเครื่องสาย',['พิณ','กีตาร์','ไวโอลิน','จะเข้','เบส','ซอ'],['แคน','โหวด','ขลุ่ย','ปี่','ฉิ่ง','โปงลาง','แซกโซโฟน']],['ข้อไหนเป็นเครื่องเป่า',['แคน','โหวด','ขลุ่ย','ปี่','ทรัมเป็ต'],['พิณ','จะเข้','ซอ','ฉาบ','โปงลาง','ระนาด']],['ประเทศไหนติดกับไทย',['ลาว','กัมพูชา','เมียนมา','มาเลเซีย'],['เวียดนาม','จีน','สิงคโปร์','อินโดนีเซีย','อินเดีย','บังกลาเทศ']],['ประเทศไหนอยู่ทวีปแอฟริกา',['อียิปต์','เคนยา','กานา','โมร็อกโก','ไนจีเรีย'],['เปรู','ชิลี','ตุรกี','เนปาล','คิวบา','โปรตุเกส']]];
+const CAPS=[['ญี่ปุ่น','โตเกียว'],['เกาหลีใต้','โซล'],['เวียดนาม','ฮานอย'],['ลาว','เวียงจันทน์'],['กัมพูชา','พนมเปญ'],['ฟิลิปปินส์','มะนิลา'],['จีน','ปักกิ่ง'],['อินเดีย','นิวเดลี'],['ฝรั่งเศส','ปารีส'],['อิตาลี','โรม'],['สเปน','มาดริด'],['เยอรมนี','เบอร์ลิน'],['อียิปต์','ไคโร'],['ออสเตรเลีย','แคนเบอร์รา'],['แคนาดา','ออตตาวา'],['บราซิล','บราซิเลีย'],['ตุรกี','อังการา'],['รัสเซีย','มอสโก']];
+const ISAN2=[['อีเกิ้ง','พระจันทร์'],['ขี้เกี้ยม','จิ้งจก'],['กับแก้','ตุ๊กแก'],['ขัว','สะพาน'],['โพน','จอมปลวก'],['แข้ว','ฟัน'],['ดัง','จมูก'],['สบ','ปาก'],['จื่อ','จำ'],['มัก','ชอบ'],['เซา','หยุด'],['ซอย','ช่วย'],['สาด','เสื่อ'],['บักอึ','ฟักทอง'],['บักนัด','สับปะรด'],['บักเขียบ','น้อยหน่า'],['บักต้อง','กระท้อน'],['ขี้ฝ้า','เมฆ'],['คึดฮอด','คิดถึง'],['มื้ออื่น','พรุ่งนี้']];
+const HARD=['hpair','hnot','hcap','hisan','hnaasi','hsplit','hbill','hmul','hmax','hseq','htime','hstroop','hcount','hchange'];
 const quizGen=(ty,P,i)=>{let c=0;const R=n=>Math.floor(rnd(P,'z',i,c++)*n),sh=l=>mix(l,P,'y',i,c++),near=(a,d)=>[a,...sh([a+d,a-d,a+2*d,a-2*d,a+3*d].filter(x=>x>0)).slice(0,3)],Z=(q,o,x)=>({q,a:String(o[0]),o:sh(o.map(String)),...x}),ks=sh(Object.keys(CAT));
+ if(ty==='hpair'){const p=PAIR[R(PAIR.length)];return Z(p[0],[sh(p[1])[0],...sh(p[2]).slice(0,3)])}
+ if(ty==='hnot'){const p=PAIR[R(PAIR.length)];return Z(p[0].replace(/^(\S*?ไหน|ข้อไหน)/,'$1ไม่').replace('ไม่อยู่','ไม่ได้อยู่').replace('ไม่เป็น','ไม่ใช่').replace('ไม่ออก','ไม่ได้ออก').replace('ไม่เลี้ยง','ไม่ได้เลี้ยง').replace('ไม่ติด','ไม่ได้ติด'),[sh(p[2])[0],...sh(p[1]).slice(0,3)])}
+ if(ty==='hcap'){const l=sh(CAPS).slice(0,4),f=R(2);return Z(f?`${l[0][1]} เป็นเมืองหลวงของ`:`เมืองหลวงของ${l[0][0]}คือ`,l.map(x=>x[f?0:1]))}
+ if(ty==='hisan'||ty==='hnaasi'){const l=sh(ISAN2).slice(0,4),f=ty==='hisan';return Z(f?`ภาษาอีสาน "${l[0][0]}" แปลว่า`:`"${l[0][1]}" ภาษาอีสานว่า`,l.map(x=>x[f?1:0]))}
+ if(ty==='hsplit'){const n=3+R(10),e=45+R(24)*5;return Z(`บิล ${n*e} บาท หาร ${n} คน ตกคนละ`,near(e,5))}
+ if(ty==='hbill'){const a=2+R(4),b=2+R(3),x=[35,45,55,65,75][R(5)],y=[20,30,40,60,80][R(5)];return Z(`เบียร์ ${a} ขวด ขวดละ ${x} กับแกล้ม ${b} จาน จานละ ${y} รวมเท่าไหร่`,near(a*x+b*y,10))}
+ if(ty==='hchange'){const b=112+R(370);return Z(`ค่าเหล้า ${b} บาท จ่าย 500 ทอนเท่าไหร่`,near(500-b,10))}
+ if(ty==='hmul'){const a=12+R(17),b=4+R(6);return Z(`${a} × ${b} เท่ากับ`,near(a*b,[10,b,2][R(3)]))}
+ if(ty==='hmax'){const m={};while(Object.keys(m).length<4){const a=4+R(9),b=4+R(9);m[a*b]=`${a} × ${b}`}return Z('ข้อไหนได้มากที่สุด',Object.keys(m).map(Number).sort((a,b)=>b-a).map(k=>m[k]))}
+ if(ty==='hseq'){const k=R(3),b=2+R(6),d=2+R(4),l=k===0?[0,1,2,3,4].map(x=>b+d*x+x*(x-1)/2):k===1?[0,1,2,3,4].map(x=>b*2**x):[0,1,2,3,4].map(x=>b+(x>>1)*(d+3)+(x&1)*d);return Z(l.slice(0,4).join(', ')+', ต่อไปเลขอะไร',near(l[4],[1,2,3][R(3)]))}
+ if(ty==='htime'){const h=R(24),m=R(12)*5,d=35+R(24)*5,f=t=>{t=(t+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')},t=h*60+m+d;return Z(`ตอนนี้ ${f(h*60+m)} อีก ${d} นาทีเป็นเวลา`,[t,...sh([t+10,t-10,t+60,t-60,t+5]).slice(0,3)].map(f))}
+ if(ty==='hstroop'){const l=sh(COL),w=R(2);return Z(w?'อ่านว่าอะไร อย่าดูสี':'ตัวหนังสือสีอะไร อย่าอ่านคำ',(w?[l[1],l[0],l[2],l[3]]:l.slice(0,4)).map(x=>x[0]),{big:l[1][0],col:l[0][1]})}
+ if(ty==='hcount'){const n=5+R(5),l=sh(EMO),m=3+R(4);return Z(`มี ${l[0]} กี่อัน`,near(n,1),{big:sh([...Array(n).fill(l[0]),...Array(m).fill(l[1]),...Array(18-n-m).fill(l[2])]).join(' ')})}
  if(ty==='odd')return Z('ข้อไหนไม่เข้าพวก',[sh(CAT[ks[0]])[0],...sh(CAT[ks[1]]).slice(0,3)]);
  if(ty==='is')return Z('ข้อไหนคือ'+ks[0],ks.slice(0,4).map(k=>sh(CAT[k])[0]));
  if(ty==='isan'){const l=sh(ISAN).slice(0,4);return Z(`ภาษาอีสาน "${l[0][0]}" แปลว่า`,l.map(x=>x[1]))}
@@ -2453,7 +2472,7 @@ const NAME=Object.fromEntries(GM.map(x=>[x[0],x[1]]));NAME.score='สรุป�
 const rnd=(...a)=>{let h=2166136261;for(const c of a.join('~')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return((h^h>>>16)>>>0)/4294967296};
 const mix=(l,...k)=>l.map((x,i)=>[rnd(...k,i),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const H=Object.assign({names:Array(12).fill(''),len:0,wait:1,mask:4095},read('wc-host')||{});if(H.len>1)H.len=1;H.mask=H.mask&4095||4095;
+const H=Object.assign({names:Array(12).fill(''),len:0,wait:1,mask:4095,lv:1},read('wc-host')||{});if(H.len>1)H.len=1;H.mask=H.mask&4095||4095;
 let G=null,plan=[],pick=null,cur=-1,last='',lastTick='',sound=true,ac=null;
 let off=0;const T=()=>Date.now()/1000+off;
 // PIN = เวลาเริ่ม + จำนวนคน + ความยาว + เกมที่เลือก ทุกเครื่องจึงคำนวณเกมเดียวกันได้เอง
@@ -2470,7 +2489,7 @@ const view=v=>{for(const x of['home','host','me','room','lobby','play'])$(x).hid
 const makePlan=G=>{const on=GM.map(x=>x[0]).filter((_,i)=>G.mask>>i&1),P=G.pin,fun=mix(on.filter(x=>x!=='quiz'&&!(x==='spy'&&G.n<3)),P,'f'),quiz=on.includes('quiz')||!fun.length;
  const src={quiz:mix(TYPES,P,'q'),point:mix(POINT,P,'p'),ab:mix(AB,P,'a'),card:mix(CARDS,P,'c'),bomb:mix(BOMB,P,'b'),mime:MA.map((x,j)=>mix(MA,P,'ma')[j]+mix(MB,P,'mb')[j]),spy:mix(SPY,P,'s')},used={};let f=0,l=[];
  const add=g=>{const i=l.length,j=used[g]=(used[g]??-1)+1,x=src[g]&&src[g][j%src[g].length],z={g,x,end:6,first:Math.floor(rnd(P,'first',i)*G.n)},K=3+Math.floor(rnd(P,'K',i)*Math.max(5,Math.min(G.n,10)));
-  if(g==='quiz'){Object.assign(z,{});z.open=45;z.end=4;z.ty=mix(TYPES,P,'ty',i)}
+  if(g==='quiz'){Object.assign(z,{});z.open=45;z.end=4;z.ty=mix(G.lv===0?TYPES:HARD,P,'ty',i)}
   if(g==='croc'){z.K=K;z.open=K*3.5;z.t=mix([...Array(14).keys()],P,'t',i)}
   if(g==='bomb'){z.K=K;z.open=K*4-.3-rnd(P,'z',i)*2.5}
   if(g==='seven'){z.K=16;z.open=40}
@@ -2497,7 +2516,7 @@ const hostUI=()=>{$('n').textContent=H.names.length;
  $('games').innerHTML=GM.map((x,i)=>`<button data-g="${i}" aria-pressed="${!!(H.mask>>i&1)}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('');
  $('go').textContent=N.c?'เสร็จแล้ว กลับห้อง':'ต่อไป';$('hback').hidden=!!N.c;$('go').disabled=!H.mask;$('go').style.opacity=H.mask?1:.5;
  $('gn').textContent=!H.mask?'แตะเลือกอย่างน้อย 1 เกม':'เลือกไว้ '+GM.filter((_,i)=>H.mask>>i&1).length+' เกม'+(H.mask&1?' ควิซรัวแล้วแทรกเกมอื่น':'')+' การ์ดโชคมีครั้งเดียวตอนท้าย สรุปแต้มน้อยสุด '+low(H.names.length)+' คนโดน';
- c('len',['สั้น ราว '+mins(0)+' นาที','ยาว ราว '+mins(1)+' นาที'],'len');put('wc-host',H)};
+ c('len',['สั้น ราว '+mins(0)+' นาที','ยาว ราว '+mins(1)+' นาที'],'len');c('lev',['ง่าย','ยาก'],'lv');put('wc-host',H)};
 const pen=i=>`<p class="mid">${G.sober?SOB[Math.floor(rnd(G.pin,'s',i)*SOB.length)]:PEN[Math.floor(rnd(G.pin,'p',i)*PEN.length)]}</p>`;
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const die=n=>`<div class="die" role="img" aria-label="${n}">${[...Array(9)].map((_,i)=>`<i class="${PIPS[n].includes(i)?'':'o'}"></i>`).join('')}</div>`;
@@ -2596,7 +2615,7 @@ const begin=o=>{const g=o.g||{};if(G&&G.pin===g.pin)return;if(!Array.isArray(o.i
 const keepNet=()=>put('wc3-net',{room:N.room,id:N.id,host:N.host,off,t:Date.now()});
 const list=()=>Object.entries(N.P).sort((a,b)=>a[1].t-b[1].t||(a[0]<b[0]?-1:1));
 const people=()=>{const l=list();$('ppl').innerHTML=l.map(([id,p])=>`<div class="pl">${face(p,0,p.n[0])}<span>${esc(p.n)}${p.h?' (หัวห้อง)':''}</span>${N.host&&id!==N.id?`<button data-kick="${esc(id)}" aria-label="เอา ${esc(p.n)} ออก">×</button>`:''}</div>`).join('');
- const on=GM.filter((_,i)=>H.mask>>i&1);$('rsum').textContent=N.host&&!(G&&G.live)?(on.length===12?'เล่นครบทั้ง 12 เกม':'เกมที่เล่น: '+on.map(x=>x[1]).join(', '))+(H.len?' · แบบยาว':' · แบบสั้น'):'';$('rgames').hidden=!N.host||!!(G&&G.live);
+ const on=GM.filter((_,i)=>H.mask>>i&1);$('rsum').textContent=N.host&&!(G&&G.live)?(on.length===12?'เล่นครบทั้ง 12 เกม':'เกมที่เล่น: '+on.map(x=>x[1]).join(', '))+(H.len?' · แบบยาว':' · แบบสั้น')+(H.mask&1?H.lv?' · ควิซยาก':' · ควิซง่าย':''):'';$('rgames').hidden=!N.host||!!(G&&G.live);
  if(G&&G.live)return;$('start').hidden=!N.host;$('claim').hidden=N.host;$('start').textContent=l.length<2?'รอเพื่อนเข้ามาอีก 1 คน':'เริ่มเกม ('+l.length+' คน)';$('rcd').textContent=N.busy?'เขากำลังเล่นกันอยู่ รอตาหน้านะ':`มาแล้ว ${l.length}${N.host?' / '+H.names.length:''} คน`+(N.host?(l.length<2?' รอเพื่อนสแกน':''):' รอหัวห้องกดเริ่ม')};
 const merr=m=>{$('merr').textContent=m;$('merr').hidden=!m};
 const meForm=()=>{$('nick').value=prof.n;$('prev').innerHTML=face(pic(prof),0,'+');$('enter').textContent=want.host?'เปิดห้อง':'เข้าห้อง';$('enter').disabled=false;$('offl').hidden=true;merr('');view('me')};
@@ -2613,7 +2632,7 @@ const open=async(id,host)=>{const btn=$('enter');btn.disabled=true;btn.textConte
  }catch(e){view('me');btn.disabled=false;btn.textContent='ลองใหม่';merr('ต่อห้องไม่ได้ เช็กเน็ตแล้วลองใหม่');$('offl').hidden=!want.host}};
 const leave=()=>{if(!N.c)return;const c=N.c;N.bye=true;pub('p/'+N.id,null);pub('s/'+N.id,null);if(N.host)pub('go',null);put('wc3-net',null);N.c=null;off=0;setTimeout(()=>c.end(),900)};
 const again=()=>{pub('go',null);for(const id in N.S)pub('s/'+id,null)};
-$('start').onclick=()=>{const l=list().slice(0,20);if(l.length<2)return;pub('go',{g:{pin:'L'+Math.random().toString(36).slice(2,10),start:T()+7,n:l.length,len:H.len,mask:H.mask},ids:l.map(x=>x[0]),names:l.map(x=>x[1].n)})};
+$('start').onclick=()=>{const l=list().slice(0,20);if(l.length<2)return;pub('go',{g:{pin:'L'+Math.random().toString(36).slice(2,10),start:T()+7,n:l.length,len:H.len,mask:H.mask,lv:H.lv},ids:l.map(x=>x[0]),names:l.map(x=>x[1].n)})};
 $('claim').onclick=()=>{N.host=true;N.c.subscribe(N.top+'ping',{qos:1});pub('p/'+N.id,{n:prof.n,a:prof.a,f:prof.f,t:N.t0,h:true});keepNet();N.busy=false;people()};
 $('ppl').onclick=e=>{const b=e.target.closest('[data-kick]');if(b)pub('p/'+b.dataset.kick,null)};
 $('rsober').onclick=()=>{N.sober=!N.sober;$('rsober').setAttribute('aria-pressed',N.sober)};
@@ -2634,11 +2653,12 @@ $('join').onclick=()=>{const s=$('pin').value,rm=s.match(/^\s*(\d{3})[ -]?(\d{3}
  let names=null;for(const x of s.matchAll(/(\d{1,2})\)\s*([^,\n]*?)(?=\s*(?:,|\n|$))/g)){names=names||[];if(+x[1]<=20)names[x[1]-1]=x[2].slice(0,14)}$('err').hidden=true;enter(g,names)};
 $('pin').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 $('new').onclick=()=>{hostUI();view('host')};
-const solo=()=>{G=null;enter({pin:'solo'+Math.floor(Math.random()*1e9),start:T(),n:6,len:0,mask:H.mask,solo:true},['คุณ','บอตนิด','บอตบอย','บอตต้น','บอตฝน','บอตเจ']);G.me=0;save();tick()};
+const solo=()=>{G=null;enter({pin:'solo'+Math.floor(Math.random()*1e9),start:T(),n:6,len:0,mask:H.mask,lv:H.lv,solo:true},['คุณ','บอตนิด','บอตบอย','บอตต้น','บอตฝน','บอตเจ']);G.me=0;save();tick()};
 $('solo').onclick=solo;
 $('skip').onclick=()=>{const t=T()-G.start,r=plan[at(t)];if(!r)return;const p=t-r.at;G.start-=(p<r.open?r.open:r.open+r.end)-p+.01;save();tick()};
 $('less').onclick=()=>{if(H.names.length>2){H.names.pop();hostUI()}};$('more').onclick=()=>{if(H.names.length<20){H.names.push('');hostUI()}};
 $('games').onclick=e=>{const b=e.target.closest('[data-g]');if(b){H.mask^=1<<b.dataset.g;hostUI()}};
+$('lev').onclick=e=>{const b=e.target.closest('[data-v]');if(b){H.lv=+b.dataset.v;hostUI()}};
 for(const k of['len'])$(k).onclick=e=>{const b=e.target.closest('[data-v]');if(b){H[k]=+b.dataset.v;hostUI()}};
 $('gall').onclick=()=>{H.mask=4095;hostUI()};$('gnone').onclick=()=>{H.mask=0;hostUI()};
 const pickGames=()=>{hostUI();view('host')};
