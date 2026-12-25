@@ -35,7 +35,7 @@ main{max-width:560px;margin:auto;padding:16px 16px 28px}section{display:grid;gap
 <button class="big" id="join">เข้าเกม</button>
 <button class="big alt" id="new">เปิดวงใหม่</button>
 <button class="big alt" id="solo">ลองเล่นคนเดียว</button>
-<p id="ver">รุ่น 5 · 25 ธ.ค.</p>
+<p id="ver">รุ่น 6 · 25 ธ.ค.</p>
 </section>
 <style>#games{display:grid;grid-template-columns:1fr 1fr;gap:8px}#games button{background:var(--deep);border-radius:14px;padding:9px 12px;text-align:left;line-height:1.25;opacity:.7}#games b{display:block;font-weight:600;font-size:18px}#games span{font-size:14px}#games button[aria-pressed=true]{background:#fff;color:var(--ink);opacity:1}
 #list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -64,7 +64,7 @@ main{max-width:560px;margin:auto;padding:16px 16px 28px}section{display:grid;gap
 <p class="msg" id="merr" role="alert" hidden></p>
 <button class="big" id="enter">เข้าห้อง</button><button class="big alt" id="offl" hidden>เล่นแบบไม่ต่อสด</button><button class="link" data-home>กลับ</button></section>
 <section id="room" hidden><div class="code"><div id="rqr"></div>สแกนเข้าห้อง หรือใส่ PIN<b id="rpin"></b></div>
-<h2 id="rcd" aria-live="polite"></h2><button class="big" id="start">เริ่มเกม</button><button class="big" id="claim" hidden>ให้เราเป็นหัวห้อง กดเริ่มเอง</button><button class="big alt" id="rgames">เลือกเกม</button><p id="rsum"></p><div id="ppl"></div>
+<h2 id="rcd" aria-live="polite"></h2><button class="big" id="start">เริ่มเกม</button><button class="big alt" id="rgames">เลือกเกม</button><p id="rsum"></p><div id="ppl"></div>
 <button class="big alt" id="rcopy">คัดลอกลิงก์ชวนเพื่อน</button><button class="chip" id="rsober" aria-pressed="false">คืนนี้ไม่ดื่ม หรือต้องขับรถ</button><button class="link" data-home>ออกจากห้อง</button></section>
 <style>#code,.code{background:#fff;color:var(--ink);border-radius:22px;text-align:center;padding:12px;box-shadow:0 6px 0 var(--deep)}#code b,.code b{display:block;font-size:clamp(48px,16vw,72px);line-height:1.1;font-weight:600}
 #qr svg,#rqr svg{display:block;width:min(100%,250px);height:auto;margin:auto}
@@ -2575,13 +2575,13 @@ const draw=(i,ph,k)=>{const r=plan[i],g=r.g,open=ph!=='end',got=pick!==null,v=pi
  else if(mine&&!got){beep(880,.15);buzz(120)}else if(!got&&(TURN[g]||ph==='read'||g==='fast'))beep(g==='fast'&&ph==='go'?990:440,.09)};
 const champ=()=>{const l=G.names.map((x,k)=>[k===G.me?total():+sc(k).tot||0,k]).sort((a,b)=>b[0]-a[0])[0];return`${av(l[1],140)}<p class="huge">${nm(l[1])}</p>`};
 const finish=again=>{$('solobar').hidden=true;$('foot').textContent='จบเกม';$('bar').firstChild.style.width='100%';$('stage').className='hit';$('pts').textContent=total()+' แต้ม';
- const btn=G.live?(N.host?'<button class="big pk" data-pick>เลือกเกมใหม่</button><button class="big alt" data-room>เล่นชุดเดิมอีกตา</button>':'<p class="mid">รอหัวห้องเปิดตาใหม่</p><button class="big pk" data-claim>ให้เราเลือกเกมใหม่เอง</button>')+'<button class="link" data-home>ออกจากห้อง</button>':G.solo?'<button class="big pk" data-spick>เลือกเกมใหม่</button><button class="big alt" data-solo>เล่นชุดเดิมอีกตา</button><button class="link" data-home>กลับหน้าแรก</button>':'<button class="big alt" data-again>เลือกเกมใหม่</button><button class="link" data-home>ใส่ PIN ของตาใหม่</button>';
+ const btn=G.live?'<button class="big pk" data-pick>เลือกเกมใหม่</button><button class="big alt" data-room>เล่นชุดเดิมอีกตา</button>'+'<button class="link" data-home>ออกจากห้อง</button>':G.solo?'<button class="big pk" data-spick>เลือกเกมใหม่</button><button class="big alt" data-solo>เล่นชุดเดิมอีกตา</button><button class="link" data-home>กลับหน้าแรก</button>':'<button class="big alt" data-again>เลือกเกมใหม่</button><button class="link" data-home>ใส่ PIN ของตาใหม่</button>';
  $('stage').innerHTML=(!plan.pts?'<p class="huge pop">จบแล้ว ชนแก้วทั้งวง!</p>':G.live?`<h2>แชมป์คืนนี้</h2>${champ()}${final()}<p>แชมป์สั่งคนโดนได้ 1 คน</p>`:G.solo?`<h2>จบเกมแล้ว!</h2><p class="giant pop">${total()}</p>${final()}`:`<h2>จบเกมแล้ว ชูจอพร้อมกัน!</h2><p class="giant pop">${total()}</p><p class="huge">${nm(G.me)}</p><p class="mid">แต้มรวมสูงสุดเป็นแชมป์ สั่งคนโดนได้ 1 คน</p>`)+btn;if(!again)[523,659,784,1047].forEach((f,j)=>beep(f,.3,j*.14))};
 const at=t=>{let i=plan.findIndex(z=>t<z.at+z.open+z.end);return i<0?plan.length:i};
 const phase=(r,p)=>p>=r.open?'end':r.g==='stop'&&p<READ||r.g==='spy'&&p<5||r.g==='fast'&&p<r.at0||p<r.pre?'read':r.g==='spy'&&p>=r.vote?'vote':'go';
 const turn=(r,p)=>TURN[r.g]?Math.min(r.K-1,Math.max(0,Math.floor((p-(r.pre||0))/TURN[r.g]))):r.g==='spy'?Math.min(G.n-1,Math.max(0,Math.floor((p-5)/4))):0;
 const tick=()=>{if(!G)return;const t=T()-G.start;
- if(t<0&&G.live){if($('room').hidden)view('room');const s=Math.ceil(-t);$('rcd').textContent='เริ่มใน '+s;$('start').hidden=$('rgames').hidden=$('claim').hidden=true;if(lastTick!=='l'+s){lastTick='l'+s;beep(s===1?880:587)}return}
+ if(t<0&&G.live){if($('room').hidden)view('room');const s=Math.ceil(-t);$('rcd').textContent='เริ่มใน '+s;$('start').hidden=$('rgames').hidden=true;if(lastTick!=='l'+s){lastTick='l'+s;beep(s===1?880:587)}return}
  if(t<0||G.me<0){if($('lobby').hidden)view('lobby');const s=Math.ceil(-t);$('cd').textContent=t<0?`เริ่มใน ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'เกมเริ่มแล้ว เลือกเบอร์เพื่อเข้าเล่นต่อได้เลย';if(t<0&&s<=5&&lastTick!=='l'+s){lastTick='l'+s;beep(s===1?880:587)}return}
  if($('play').hidden){view('play');$('solobar').hidden=!G.solo;$('who').innerHTML=(G.live?av(G.me,30)+' ':'')+(G.solo?'ลองเล่นคนเดียว':(G.names[G.me]?(G.me+1)+' · ':'')+nm(G.me))}
  const i=at(t);if(i>=plan.length){const k='fin'+N.ver;if(last!==k){const a=last.startsWith('fin');last=k;if(!a)share();finish(a)}return}
@@ -2603,40 +2603,47 @@ const okPic=a=>typeof a==='string'&&a.length<140000&&/^data:image\/(jpeg|png|gif
 const face=(p,z,ini)=>{const u=p&&p.u,f=p?p.f:1;return`<span class="av${u&&f>1?' mv':''}" style="${z?`--z:${z}px;`:''}${u?`background-image:url(${u});${f>1?`background-size:${f*100}% 100%;--f:${f}`:''}`:''}">${u?'':esc(ini||'?')}</span>`};
 const av=(k,z)=>G.live?face(N.P[G.ids[k]],z,(G.names[k]||'?')[0]):z?'':G.solo?face(null,z,(G.names[k]||'?').replace('บอต','')[0]):'';
 const pic=(p)=>{if(!okPic(p.a))return{...p,u:'',f:1};const m=p.a.match(/^data:([^;]+);base64,(.*)$/);return{...p,f:Math.min(12,Math.max(1,p.f|0)),u:URL.createObjectURL(new Blob([un64(m[2])],{type:m[1]}))}};
-const dial=u=>new Promise((ok,no)=>{if(!window.mqtt)return no(Error('lib'));const c=mqtt.connect(u,{protocolVersion:window.__V||5,clean:true,connectTimeout:7000,reconnectPeriod:2500,keepalive:30});const t=setTimeout(()=>{c.end(true);no(Error('timeout'))},8000);c.once('connect',()=>{clearTimeout(t);ok(c)});c.on('error',()=>{})});
+const dial=(u,topic)=>new Promise((ok,no)=>{if(!window.mqtt)return no(Error('lib'));const c=mqtt.connect(u,{protocolVersion:window.__V||5,clean:true,connectTimeout:7000,reconnectPeriod:2500,keepalive:30,will:{topic,payload:'',qos:1,retain:true,...(window.__V===4?{}:{properties:{willDelayInterval:window.__W||25}})}});const t=setTimeout(()=>{c.end(true);no(Error('timeout'))},8000);c.once('connect',()=>{clearTimeout(t);ok(c)});c.on('error',()=>{})});
 const pub=async(p,o,retain=true)=>{const c=N.c;if(!c)return;let d='';if(o!==null){const iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},N.key,new TextEncoder().encode(JSON.stringify(o)))),z=new Uint8Array(12+e.length);z.set(iv);z.set(e,12);d=b64(z)}c.publish(N.top+p,d,{qos:1,retain,...(window.__V===4?{}:{properties:{messageExpiryInterval:10800}})})};
+const pubMe=()=>pub('p/'+N.id,{n:prof.n,a:prof.a,f:prof.f,t:N.t0});
+const pubCfg=()=>pub('cfg',{mask:H.mask,len:H.len,lv:H.lv});
 const share=()=>{if(G&&G.live)pub('s/'+N.id,{pin:G.pin,res:G.res||{},tot:total()})};
 const recv=async(topic,buf)=>{const p=topic.slice(N.top.length),[a,id]=p.split('/');let o=null;try{const z=un64(new TextDecoder().decode(buf));if(z.length)o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:z.slice(0,12)},N.key,z.slice(12))))}catch(e){if(buf.length)return}
- if(a==='p'){if(o)N.P[id]=pic({n:String(o.n||'').slice(0,14),a:o.a,f:o.f,t:+o.t||0,h:!!o.h});else{delete N.P[id];if(id===N.id&&N.c&&!N.bye){leave();G=null;view('home');return fail('หัวห้องเอาคุณออกจากห้อง')}}people();last=last.startsWith('fin')?last:last}
+ if(a==='p'){if(o)N.P[id]=pic({n:String(o.n||'').slice(0,14),a:o.a,f:o.f,t:+o.t||0,h:!!o.h});else if(id===N.id){if(N.c&&!N.bye)pubMe();return}else if(G&&G.live&&N.P[id])N.P[id].gone=true;else delete N.P[id];people();}
+ if(a==='k'&&id===N.id&&o&&N.c){leave();G=null;view('home');return fail('มีคนเอาคุณออกจากห้อง เข้าใหม่ได้ด้วย PIN เดิม')}
+ if(a==='cfg'&&o&&$('host').hidden){H.mask=o.mask&4095||4095;H.len=o.len?1:0;H.lv=o.lv===0?0:1;put('wc-host',H);people()}
  if(a==='s'&&o){N.S[id]=o;N.ver++}
- if(a==='ping'&&N.host&&o)pub('pong/'+o.id,{t:o.t,h:T()},false);
- if(a==='pong'&&id===N.id&&o){const n=Date.now()/1000,rt=n-o.t;if(rt<N.rt){N.rt=rt;off=o.h+rt/2-n;N.off=off;keepNet()}}
- if(a==='go'){if(!o){if(G&&G.live){G=null;put('wc2-game',null)}N.busy=false;if(N.c&&$('me').hidden){if(N.pick)pickGames();else view('room')}N.pick=false;people()}else begin(o)}};
+ if(a==='ping'&&N.sync&&o&&o.id!==N.id)pub('pong/'+o.id,{t:o.t,h:T()},false);
+ if(a==='pong'&&id===N.id&&o){const n=Date.now()/1000,rt=n-o.t;if(rt<N.rt){N.rt=rt;off=o.h+rt/2-n;N.off=off;N.sync=true;keepNet()}}
+ if(a==='go'){if(!o){if(G&&G.live){G=null;put('wc2-game',null)}N.busyT=0;for(const k in N.P)if(N.P[k].gone)delete N.P[k];if(N.c&&$('me').hidden){if(N.pick)pickGames();else view('room')}N.pick=false;people()}else begin(o)}};
 const begin=o=>{const g=o.g||{};if(G&&G.pin===g.pin)return;if(!Array.isArray(o.ids)||!(g.n>=2&&g.n<=20)||o.ids.length!==g.n)return;const me=o.ids.indexOf(N.id),sv=read('wc2-game');const pl=makePlan(g);if(T()>g.start+pl.len+600)return;
- if(me<0){N.busy=true;return people()}G=sv&&sv.pin===g.pin?sv:{...g,pts:{},live:N.room};G.live=N.room;G.ids=o.ids;G.names=o.names.map(x=>String(x).slice(0,14));G.me=me;G.sober=!!N.sober;plan=makePlan(G);cur=-1;last='';rang=-1;save();if(Object.keys(G.pts).length)share();tick()};
+ if(me<0){N.busyT=g.start+pl.len;setTimeout(()=>{if(N.c)people()},Math.max(0,N.busyT-T())*1000+300);return people()}G=sv&&sv.pin===g.pin?sv:{...g,pts:{},live:N.room};G.live=N.room;G.ids=o.ids;G.names=o.names.map(x=>String(x).slice(0,14));G.me=me;G.sober=!!N.sober;plan=makePlan(G);cur=-1;last='';rang=-1;save();if(Object.keys(G.pts).length)share();tick()};
 const keepNet=()=>put('wc3-net',{room:N.room,id:N.id,host:N.host,off,t:Date.now()});
-const list=()=>Object.entries(N.P).sort((a,b)=>a[1].t-b[1].t||(a[0]<b[0]?-1:1));
-const people=()=>{const l=list();$('ppl').innerHTML=l.map(([id,p])=>`<div class="pl">${face(p,0,p.n[0])}<span>${esc(p.n)}${p.h?' (หัวห้อง)':''}</span>${N.host&&id!==N.id?`<button data-kick="${esc(id)}" aria-label="เอา ${esc(p.n)} ออก">×</button>`:''}</div>`).join('');
- const on=GM.filter((_,i)=>H.mask>>i&1);$('rsum').textContent=N.host&&!(G&&G.live)?(on.length===12?'เล่นครบทั้ง 12 เกม':'เกมที่เล่น: '+on.map(x=>x[1]).join(', '))+(H.len?' · แบบยาว':' · แบบสั้น')+(H.mask&1?H.lv?' · ควิซยาก':' · ควิซง่าย':''):'';$('rgames').hidden=!N.host||!!(G&&G.live);
- if(G&&G.live)return;$('start').hidden=!N.host;$('claim').hidden=N.host;$('start').textContent=l.length<2?'รอเพื่อนเข้ามาอีก 1 คน':'เริ่มเกม ('+l.length+' คน)';$('rcd').textContent=N.busy?'เขากำลังเล่นกันอยู่ รอตาหน้านะ':`มาแล้ว ${l.length}${N.host?' / '+H.names.length:''} คน`+(N.host?(l.length<2?' รอเพื่อนสแกน':''):' รอหัวห้องกดเริ่ม')};
+const list=()=>Object.entries(N.P).filter(x=>!x[1].gone).sort((a,b)=>a[1].t-b[1].t||(a[0]<b[0]?-1:1));
+const people=()=>{const l=list();$('ppl').innerHTML=l.map(([id,p])=>`<div class="pl">${face(p,0,p.n[0])}<span>${esc(p.n)}</span>${id!==N.id?`<button data-kick="${esc(id)}" aria-label="เอา ${esc(p.n)} ออก">×</button>`:''}</div>`).join('');
+ const on=GM.filter((_,i)=>H.mask>>i&1);$('rsum').textContent=!(G&&G.live)?(on.length===12?'เล่นครบทั้ง 12 เกม':'เกมที่เล่น: '+on.map(x=>x[1]).join(', '))+(H.len?' · แบบยาว':' · แบบสั้น')+(H.mask&1?H.lv?' · ควิซยาก':' · ควิซง่าย':''):'';const busy=T()<(N.busyT||0);$('rgames').hidden=busy||!!(G&&G.live);
+ if(G&&G.live)return;$('start').hidden=busy;$('start').textContent=l.length<2?'รอเพื่อนเข้ามาอีก 1 คน':'เริ่มเกม ('+l.length+' คน)';$('rcd').textContent=busy?'เขากำลังเล่นกันอยู่ รอตาหน้านะ':`มาแล้ว ${l.length} คน ใครกดเริ่มก็ได้`};
 const merr=m=>{$('merr').textContent=m;$('merr').hidden=!m};
 const meForm=()=>{$('nick').value=prof.n;$('prev').innerHTML=face(pic(prof),0,'+');$('enter').textContent=want.host?'เปิดห้อง':'เข้าห้อง';$('enter').disabled=false;$('offl').hidden=true;merr('');view('me')};
 const open=async(id,host)=>{const btn=$('enter');btn.disabled=true;btn.textContent='กำลังต่อห้อง...';merr('');
- try{let c,room=want.room;if(room)c=await dial(BR[room[0]%BR.length]);else{let won=false;const ds=BR.map((u,i)=>(i?Promise.resolve():new Promise(r=>setTimeout(r,3000))).then(()=>won?Promise.reject(Error('skip')):dial(u)).then(c=>{won=true;return{c,i}}));const got=await Promise.any(ds);c=got.c;ds.forEach(d=>d.then(x=>{if(x!==got)x.c.end(true)},()=>{}));let d;do d=1+Math.floor(Math.random()*9);while(d%BR.length!==got.i);room=d+String(Math.floor(Math.random()*1e5)).padStart(5,'0')}
-  const te=new TextEncoder(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('wongchill-topic-'+room)));
+ try{const te=new TextEncoder(),hx=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');id=id||hx(crypto.getRandomValues(new Uint8Array(8)));
+  const topOf=async x=>'wongchill/v2/'+hx(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('wongchill-topic-'+x))).slice(0,12))+'/';
+  let c,top,room=want.room,mine=!room;if(room){top=await topOf(room);c=await dial(BR[room[0]%BR.length],top+'p/'+id)}
+  else{let won=false;const ds=BR.map(async(u,i)=>{let d;do d=1+Math.floor(Math.random()*9);while(d%BR.length!==i);const rm=d+String(Math.floor(Math.random()*1e5)).padStart(5,'0'),tp=await topOf(rm);if(!i)await new Promise(z=>setTimeout(z,3000));if(won)throw Error('skip');const cc=await dial(u,tp+'p/'+id);won=true;return{c:cc,rm,tp}});
+   const got=await Promise.any(ds);ds.forEach(d=>d.then(x=>{if(x!==got)x.c.end(true)},()=>{}));c=got.c;room=got.rm;top=got.tp}
   const km=await crypto.subtle.importKey('raw',te.encode(room),'PBKDF2',false,['deriveKey']);
-  Object.assign(N,{P:{},S:{},ver:0,room,host:!!host||!!want.host,id:id||[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join(''),rt:9,bye:false,busy:false,t0:Date.now(),
-   key:await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('wongchill'),iterations:60000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']),top:'wongchill/v1/'+[...h.slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')+'/'});
+  Object.assign(N,{P:{},S:{},ver:0,room,host:!!host||mine,sync:!!host||mine,id,busyT:0,rt:9,bye:false,busy:false,t0:Date.now(),
+   key:await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('wongchill'),iterations:60000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']),top});
   const sv=read('wc3-net');off=sv&&sv.room===room&&sv.off||0;N.c=c;c.on('message',(t,b)=>recv(t,b));
-  const hello=()=>{for(const p of['p/+','s/+','go',...(N.host?['ping']:['pong/'+N.id])])c.subscribe(N.top+p,{qos:1});pub('p/'+N.id,{n:prof.n,a:prof.a,f:prof.f,t:N.t0,h:N.host})};hello();c.on('connect',hello);
-  if(!N.host){let k=0;const pg=()=>{if(N.c!==c||k++>5)return;pub('ping',{id:N.id,t:Date.now()/1000},false);setTimeout(pg,700)};setTimeout(pg,500)}
+  const hello=()=>{for(const p of['p/+','s/+','go','ping','cfg','k/'+N.id,'pong/'+N.id])c.subscribe(N.top+p,{qos:1});pubMe();if(mine){pubCfg();mine=false}};hello();c.on('connect',hello);
+  if(!N.host){let k=0;const pg=()=>{if(N.c!==c||k++>5){if(N.c===c&&!N.sync)N.sync=true;return};pub('ping',{id:N.id,t:Date.now()/1000},false);setTimeout(pg,700)};setTimeout(pg,500)}
   keepNet();$('rpin').textContent=room.slice(0,3)+' '+room.slice(3);qrTo('rqr',URL_+'#room-'+room);people();if(!(G&&G.live))view('room')
  }catch(e){view('me');btn.disabled=false;btn.textContent='ลองใหม่';merr('ต่อห้องไม่ได้ เช็กเน็ตแล้วลองใหม่');$('offl').hidden=!want.host}};
-const leave=()=>{if(!N.c)return;const c=N.c;N.bye=true;pub('p/'+N.id,null);pub('s/'+N.id,null);if(N.host)pub('go',null);put('wc3-net',null);N.c=null;off=0;setTimeout(()=>c.end(),900)};
+const leave=()=>{if(!N.c)return;const c=N.c;N.bye=true;pub('p/'+N.id,null);pub('s/'+N.id,null);put('wc3-net',null);N.c=null;off=0;setTimeout(()=>c.end(),900)};
 const again=()=>{pub('go',null);for(const id in N.S)pub('s/'+id,null)};
-$('start').onclick=()=>{const l=list().slice(0,20);if(l.length<2)return;pub('go',{g:{pin:'L'+Math.random().toString(36).slice(2,10),start:T()+7,n:l.length,len:H.len,mask:H.mask,lv:H.lv},ids:l.map(x=>x[0]),names:l.map(x=>x[1].n)})};
-$('claim').onclick=()=>{N.host=true;N.c.subscribe(N.top+'ping',{qos:1});pub('p/'+N.id,{n:prof.n,a:prof.a,f:prof.f,t:N.t0,h:true});keepNet();N.busy=false;people()};
-$('ppl').onclick=e=>{const b=e.target.closest('[data-kick]');if(b)pub('p/'+b.dataset.kick,null)};
+const startGame=()=>{const l=list().slice(0,20);if(l.length<2)return;pub('go',{g:{pin:'L'+Math.random().toString(36).slice(2,10),start:T()+7,n:l.length,len:H.len,mask:H.mask,lv:H.lv},ids:l.map(x=>x[0]),names:l.map(x=>x[1].n)})};
+$('start').onclick=startGame;
+$('ppl').onclick=e=>{const b=e.target.closest('[data-kick]');if(b){pub('k/'+b.dataset.kick,{x:1},false);pub('p/'+b.dataset.kick,null)}};
 $('rsober').onclick=()=>{N.sober=!N.sober;$('rsober').setAttribute('aria-pressed',N.sober)};
 $('rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(`มาเล่นวงชิวควิซ ${URL_}#room-${N.room}\nPIN: ${N.room}`);$('rcopy').textContent='คัดลอกแล้ว วางในกลุ่มแชตได้เลย'}catch(e){$('rcopy').textContent='คัดลอกไม่ได้ บอก PIN เพื่อนแทน'}};
 $('enter').onclick=()=>{const n=$('nick').value.trim();if(!n)return merr('ใส่ชื่อเล่นก่อน');prof.n=n.slice(0,14);put('wc3-me',prof);open()};
@@ -2665,7 +2672,7 @@ for(const k of['len'])$(k).onclick=e=>{const b=e.target.closest('[data-v]');if(b
 $('gall').onclick=()=>{H.mask=4095;hostUI()};$('gnone').onclick=()=>{H.mask=0;hostUI()};
 const pickGames=()=>{hostUI();view('host')};
 $('rgames').onclick=pickGames;
-$('go').onclick=()=>{if(!H.mask)return;if(N.solo){N.solo=false;return solo()}if(N.c){view('room');return people()}want={host:true};meForm()};
+$('go').onclick=()=>{if(!H.mask)return;if(N.solo){N.solo=false;return solo()}if(N.c){pubCfg();view('room');return people()}want={host:true};meForm()};
 $('offl').onclick=()=>{const st=Math.ceil((T()+90)/10)*10;enter(dec(enc(st,H.names.length,H.len,H.mask)),H.names.map(()=>''));$('copy').textContent='คัดลอกข้อความชวนเพื่อน'};
 $('copy').onclick=async()=>{const s=`มาเล่นวงชิวควิซ ${link()}\nPIN: ${G.pin}\nเปิดลิงก์แล้ววางข้อความนี้ หรือพิมพ์ PIN\n`+G.names.map((x,i)=>`${i+1}) ${x||'เบอร์ '+(i+1)}`).join(', ');try{await navigator.clipboard.writeText(s);$('copy').textContent='คัดลอกแล้ว ไปวางในกลุ่มแชตได้เลย'}catch(e){$('copy').textContent='คัดลอกไม่ได้ บอก PIN เพื่อนแทน'}};
 $('seats').onclick=e=>{const b=e.target.closest('[data-i]');if(b){G.me=+b.dataset.i;save();seats();beep(660);tick()}};
@@ -2677,7 +2684,7 @@ const tap=b=>{const p=T()-G.start-plan[cur].at,r=plan[cur];if(p>=r.open||(pick&&
  if(r.g==='croc'){const a=r.t.indexOf(+b.dataset.p);[r.t[a],r.t[k]]=[r.t[k],r.t[a]]}
  pick={v:b.dataset.p,p,k,t:(p-READ)/(r.open-READ)};beep(600,.08);tick()};
 $('stage').onpointerdown=e=>{const b=e.target.closest('.light');if(b)tap(b)};
-$('stage').onclick=e=>{if(e.target.closest('[data-solo]'))return solo();if(e.target.closest('[data-spick]')){G=null;N.solo=true;return pickGames()}if(e.target.closest('[data-claim]')){N.pick=true;$('claim').click();return again()}if(e.target.closest('[data-pick]')){N.pick=true;return again()}if(e.target.closest('[data-room]'))return again();if(e.target.closest('[data-again]')){G=null;hostUI();return view('host')}const q=e.target.closest('[data-q]');if(q)return answer(q);const b=e.target.closest('[data-p]');if(b)tap(b)};
+$('stage').onclick=e=>{if(e.target.closest('[data-solo]'))return solo();if(e.target.closest('[data-spick]')){G=null;N.solo=true;return pickGames()}if(e.target.closest('[data-pick]')){N.pick=true;return again()}if(e.target.closest('[data-room]'))return list().length<2?again():startGame();if(e.target.closest('[data-again]')){G=null;hostUI();return view('host')}const q=e.target.closest('[data-q]');if(q)return answer(q);const b=e.target.closest('[data-p]');if(b)tap(b)};
 $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').textContent=sound?'เสียง':'ปิดเสียง'};
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){leave();G=null;put('wc2-game',null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('pin').value='';view('home')}});
 const byHash=()=>{const w=location.hash.match(/^#room-(\d{6})$/);if(w){if(N.c&&N.room===w[1])return;const o=read('wc3-net');want={room:w[1]};if(o&&o.room===w[1]&&read('wc3-me'))return open(o.id,o.host);G=null;return meForm()}const m=location.hash.match(/^#pin-(\d{8})$/);if(!m||G&&G.pin===m[1])return;G=null;view('home');$('pin').value=m[1];$('join').click()};
