@@ -2598,7 +2598,7 @@ const people=()=>{const l=list();$('ppl').innerHTML=l.map(([id,p])=>`<div class=
 const merr=m=>{$('merr').textContent=m;$('merr').hidden=!m};
 const meForm=()=>{$('nick').value=prof.n;$('prev').innerHTML=face(pic(prof),0,'+');$('enter').textContent=want.host?'เปิดห้อง':'เข้าห้อง';$('enter').disabled=false;$('offl').hidden=true;merr('');view('me')};
 const open=async(id,host)=>{const btn=$('enter');btn.disabled=true;btn.textContent='กำลังต่อห้อง...';merr('');
- try{let c,room=want.room;if(room)c=await dial(BR[room[0]%BR.length]);else{const ds=BR.map((u,i)=>dial(u).then(c=>({c,i})));const got=await Promise.any(ds);c=got.c;ds.forEach(d=>d.then(x=>{if(x!==got)x.c.end(true)},()=>{}));let d;do d=1+Math.floor(Math.random()*9);while(d%BR.length!==got.i);room=d+String(Math.floor(Math.random()*1e5)).padStart(5,'0')}
+ try{let c,room=want.room;if(room)c=await dial(BR[room[0]%BR.length]);else{let won=false;const ds=BR.map((u,i)=>(i?Promise.resolve():new Promise(r=>setTimeout(r,3000))).then(()=>won?Promise.reject(Error('skip')):dial(u)).then(c=>{won=true;return{c,i}}));const got=await Promise.any(ds);c=got.c;ds.forEach(d=>d.then(x=>{if(x!==got)x.c.end(true)},()=>{}));let d;do d=1+Math.floor(Math.random()*9);while(d%BR.length!==got.i);room=d+String(Math.floor(Math.random()*1e5)).padStart(5,'0')}
   const te=new TextEncoder(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('wongchill-topic-'+room)));
   const km=await crypto.subtle.importKey('raw',te.encode(room),'PBKDF2',false,['deriveKey']);
   Object.assign(N,{P:{},S:{},ver:0,room,host:!!host||!!want.host,id:id||[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join(''),rt:9,bye:false,busy:false,t0:Date.now(),
